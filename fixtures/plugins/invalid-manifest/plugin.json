@@ -1,0 +1,7 @@
+{
+  "id": "invalid-manifest",
+  "name": "坏清单",
+  "version": "1.0.0",
+  "protocol": 1,
+  "run": ["node", "plugin.mjs"
+}

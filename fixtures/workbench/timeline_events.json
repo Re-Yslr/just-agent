@@ -1,0 +1,24 @@
+{
+  "conversation_id": "conv-timeline-fixture",
+  "events": [
+    { "at_ms": 1733300001000, "event": { "type": "turn_start" } },
+    { "at_ms": 1733300001010, "message_id": "entry-user-1", "event": { "type": "message_end", "message": { "role": "user", "content": "请检查 README 并修复" } } },
+    { "at_ms": 1733300001020, "event": { "type": "message_update", "assistantMessageEvent": { "type": "thinking_start", "contentIndex": 0 } } },
+    { "at_ms": 1733300001030, "event": { "type": "message_update", "assistantMessageEvent": { "type": "thinking_delta", "contentIndex": 0, "delta": "先检查文件，再修复" } } },
+    { "at_ms": 1733300001040, "event": { "type": "message_update", "assistantMessageEvent": { "type": "thinking_end", "contentIndex": 0, "content": "先检查文件，再修复" } } },
+    { "at_ms": 1733300001100, "event": { "type": "tool_execution_start", "toolCallId": "call-edit-1", "toolName": "edit", "args": { "path": "README.md" } } },
+    { "at_ms": 1733300001110, "event": { "type": "tool_execution_update", "toolCallId": "call-edit-1", "toolName": "edit", "args": { "path": "README.md" }, "partialResult": { "content": [ { "type": "text", "text": "正在写入" } ] } } },
+    { "at_ms": 1733300001125, "event": { "type": "tool_execution_end", "toolCallId": "call-edit-1", "toolName": "edit", "result": { "content": [ { "type": "text", "text": "已修复 README" } ] }, "isError": false, "durationMs": 25 } },
+    { "at_ms": 1733300001200, "message_id": "entry-assistant-1", "event": { "type": "message_end", "message": { "role": "assistant", "content": [ { "type": "text", "text": "已修复 README 并确认内容" } ] } } },
+    { "at_ms": 1733300001210, "event": { "type": "turn_end", "message": { "role": "assistant", "content": [] }, "toolResults": [] } },
+    { "at_ms": 1733300001220, "event": { "type": "agent_end", "messages": [], "willRetry": false } },
+    { "at_ms": 1733300001230, "event": { "type": "agent_settled", "aborted": false } },
+    { "at_ms": 1733300002000, "event": { "type": "turn_start" } },
+    { "at_ms": 1733300002010, "message_id": "entry-user-2", "event": { "type": "message_end", "message": { "role": "user", "content": "运行测试并总结" } } },
+    { "at_ms": 1733300002100, "event": { "type": "tool_execution_start", "toolCallId": "call-test-1", "toolName": "bash", "args": { "command": "cargo test -p just-workbench" } } },
+    { "at_ms": 1733300002130, "event": { "type": "tool_execution_end", "toolCallId": "call-test-1", "toolName": "bash", "result": { "content": [ { "type": "text", "text": "测试失败：3 failed" } ] }, "isError": true, "durationMs": 30 } },
+    { "at_ms": 1733300002140, "event": { "type": "error", "error": "工具失败后停止执行" } },
+    { "at_ms": 1733300002150, "event": { "type": "turn_end", "message": { "role": "assistant", "content": [] }, "toolResults": [] } },
+    { "at_ms": 1733300002160, "event": { "type": "agent_settled", "aborted": false } }
+  ]
+}

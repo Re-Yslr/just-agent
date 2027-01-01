@@ -1,0 +1,32 @@
+[package]
+name = "just-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+publish = false
+description = "Just Agent Windows 桌面服务：通知音、系统通知、任务栏提醒、在应用中打开与原生文件选择（JA-26）"
+
+[dependencies]
+serde.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_Audio",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+# 本 crate 需要窄面的 Win32 FFI，显式不继承 workspace lints（workspace 的 unsafe_code = "forbid"
+# 不适用于这里的原生调用）。lib.rs 以 #![allow(unsafe_code)] 显式声明，unsafe 块均带 SAFETY 注释。
+[lints]

@@ -1,0 +1,75 @@
+{
+  "id": "echo",
+  "name": "Echo 回声插件",
+  "version": "1.0.0",
+  "protocol": 1,
+  "run": [
+    "node",
+    "plugin.mjs"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "echo.echo",
+        "title": "回显文本",
+        "description": "把输入原样返回",
+        "icon": "sparkle",
+        "keybinding": "ctrl-shift-e",
+        "placement": [
+          "composer"
+        ]
+      }
+    ],
+    "sidebarItems": [
+      {
+        "id": "echo.sidebar",
+        "title": "回声"
+      }
+    ],
+    "rightPanelTabs": [
+      {
+        "id": "echo.panel",
+        "title": "回声面板"
+      }
+    ],
+    "settings": [
+      {
+        "key": "greeting",
+        "title": "问候语",
+        "type": "string",
+        "default": "你好"
+      }
+    ],
+    "composerActions": [
+      {
+        "id": "echo.composer",
+        "title": "插入回声"
+      }
+    ],
+    "keybindings": [
+      {
+        "id": "echo.keybinding",
+        "title": "回显快捷键",
+        "keys": "ctrl-shift-e",
+        "command": "echo.echo"
+      }
+    ],
+    "statusItems": [
+      {
+        "id": "echo.status",
+        "title": "回声状态"
+      }
+    ],
+    "toolViews": [
+      {
+        "tool": "echo_tool",
+        "width": 320,
+        "height": 200,
+        "title": "回声视图"
+      }
+    ],
+    "piExtensions": [
+      "./pi/echo-extension.ts"
+    ]
+  }
+}

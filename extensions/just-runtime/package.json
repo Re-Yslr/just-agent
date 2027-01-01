@@ -1,0 +1,10 @@
+{
+  "name": "just-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Just Agent runtime tools, hooks bridge, MCP registration and notification polling (JA-32)",
+  "pi": {
+    "extensions": ["./index.js"]
+  }
+}

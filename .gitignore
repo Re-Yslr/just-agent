@@ -1,0 +1,36 @@
+# Rust / Cargo
+/target/
+**/target/
+*.pdb
+*.dmp
+
+# Node sidecar and build output
+node_modules/
+**/node_modules/
+/dist/
+/build/
+/coverage/
+/.runtime/
+
+# Packaging and local verification
+/artifacts/
+/tmp/
+*.log
+*.lnk
+/问题*.png
+/docs/reports/*.local.*
+
+# Local app data and secrets
+.env
+.env.*
+!.env.example
+.data/
+
+# Editors and OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Third-party reference binary (not source, not committed)
+/pi-gpui.app/

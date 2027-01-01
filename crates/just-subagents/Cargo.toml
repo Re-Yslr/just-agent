@@ -1,0 +1,23 @@
+[package]
+name = "just-subagents"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Just Agent DSH-style asynchronous subagents: manager, tools, notifications and lifecycle hooks"
+
+[dependencies]
+just-contracts = { path = "../just-contracts" }
+just-session = { path = "../just-session" }
+just-settings = { path = "../just-settings" }
+just-store = { path = "../just-store" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+just-pi = { path = "../just-pi" }
+tempfile = "3"
+
+[lints]
+workspace = true

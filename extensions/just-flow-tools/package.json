@@ -1,0 +1,10 @@
+{
+  "name": "just-flow-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Just Agent workflow dispatch tools and hidden-context bridge for pi (JA-18)",
+  "pi": {
+    "extensions": ["./index.js"]
+  }
+}

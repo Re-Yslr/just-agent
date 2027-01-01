@@ -1,0 +1,13 @@
+[package]
+name = "just-flow-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+just-contracts = { path = "../just-contracts" }
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

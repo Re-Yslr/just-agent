@@ -1,0 +1,16 @@
+[package]
+name = "just-computer-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Just Agent 电脑操作入口与设置视图（GPUI）"
+
+[dependencies]
+gpui.workspace = true
+just-ui = { path = "../just-ui" }
+just-computer = { path = "../just-computer" }
+
+[lints]
+workspace = true

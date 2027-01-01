@@ -1,0 +1,10 @@
+{
+  "name": "just-tasks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Just Agent task-plan tools for pi (just_task_create / just_task_update / just_task_list)",
+  "pi": {
+    "extensions": ["./index.js"]
+  }
+}

@@ -1,0 +1,23 @@
+[package]
+name = "just-catalog-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Just Agent Skill/MCP 管理页与分组编辑器（GPUI，JA-06）"
+
+[dependencies]
+gpui.workspace = true
+just-ui = { path = "../just-ui" }
+just-catalog = { path = "../just-catalog" }
+just-markdown = { path = "../just-markdown" }
+serde_json.workspace = true
+
+[dev-dependencies]
+gpui-platform.workspace = true
+just-store = { path = "../just-store" }
+tempfile = "3"
+
+[lints]
+workspace = true

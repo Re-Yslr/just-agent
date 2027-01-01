@@ -1,0 +1,5 @@
+{
+  "origin_conversation_id": "conv-fixture",
+  "title": "侧边对话 · 为什么需要时间线",
+  "anchor": { "kind": "completed_user_message", "entry_id": "entry-user-1" }
+}

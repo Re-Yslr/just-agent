@@ -1,0 +1,10 @@
+{
+  "id": "path-escape-arg",
+  "name": "参数越界插件",
+  "version": "0.1.0",
+  "protocol": 1,
+  "run": [
+    "node",
+    "../echo/plugin.mjs"
+  ]
+}

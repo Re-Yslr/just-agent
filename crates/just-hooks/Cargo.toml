@@ -1,0 +1,21 @@
+[package]
+name = "just-hooks"
+version.workspace = true
+edition = "2021"
+license.workspace = true
+publish = false
+description = "Just Agent declarative Codex-compatible hooks: parsing, identity, trust, protocol and execution"
+
+[dependencies]
+just-platform-win = { path = "../just-platform-win" }
+regex = "1"
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.11"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

@@ -1,0 +1,27 @@
+[package]
+name = "just-runtime"
+version.workspace = true
+edition = "2021"
+license.workspace = true
+publish = false
+description = "Just Agent runtime base: loopback bridge, HookRuntime, TS extension governance and runtime provider"
+
+[dependencies]
+just-contracts = { path = "../just-contracts" }
+just-hooks = { path = "../just-hooks" }
+just-platform-win = { path = "../just-platform-win" }
+just-plugin-host = { path = "../just-plugin-host" }
+just-session = { path = "../just-session" }
+just-settings = { path = "../just-settings" }
+just-store = { path = "../just-store" }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.11"
+tracing = "0.1"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

@@ -1,0 +1,29 @@
+[package]
+name = "just-chat-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Just Agent 主聊天视图与纯 UI 模型（JA-10）"
+
+[dependencies]
+gpui.workspace = true
+just-ui = { path = "../just-ui" }
+just-contracts = { path = "../just-contracts" }
+just-session = { path = "../just-session" }
+just-settings = { path = "../just-settings" }
+just-computer = { path = "../just-computer" }
+just-computer-ui = { path = "../just-computer-ui" }
+just-markdown = { path = "../just-markdown" }
+serde.workspace = true
+serde_json.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[dev-dependencies]
+just-pi = { path = "../just-pi" }
+just-store = { path = "../just-store" }
+tempfile = "3"
+
+[lints]
+workspace = true

@@ -1,0 +1,66 @@
+{
+  "id": "text-stats",
+  "name": "文本统计示例插件",
+  "version": "1.0.0",
+  "protocol": 1,
+  "run": [
+    "node",
+    "plugin.mjs"
+  ],
+  "contributes": {
+    "workflowNodes": [
+      {
+        "id": "text-stats.summarize",
+        "name": "文本统计",
+        "description": "读取一段文本，产生中文统计摘要与结构化统计 JSON（字符数、行数、截断预览）",
+        "inputs": [
+          {
+            "name": "input",
+            "dataType": "text",
+            "multi": false,
+            "description": "待统计的文本；唯一输入端口"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "summary",
+            "dataType": "text",
+            "multi": true,
+            "description": "中文统计摘要"
+          },
+          {
+            "name": "stats",
+            "dataType": "json",
+            "multi": true,
+            "description": "结构化统计：label、字符数、行数与预览"
+          }
+        ],
+        "paramsSchema": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "default": "文本统计"
+            },
+            "includeWhitespace": {
+              "type": "boolean",
+              "default": false
+            },
+            "previewLength": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 120,
+              "default": 40
+            }
+          },
+          "additionalProperties": false
+        },
+        "entry": {
+          "method": "workflow.invoke"
+        }
+      }
+    ]
+  }
+}

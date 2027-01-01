@@ -1,0 +1,9 @@
+{
+  "id": "path-escape",
+  "name": "越界路径插件",
+  "version": "0.1.0",
+  "protocol": 1,
+  "run": [
+    "../echo/plugin.mjs"
+  ]
+}

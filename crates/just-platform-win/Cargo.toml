@@ -1,0 +1,24 @@
+[package]
+name = "just-platform-win"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Windows PowerShell 7 discovery, validation, and low-level process execution for Just Agent"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+just-contracts = { path = "../just-contracts" }
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Networking_WinHttp",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_Security_Credentials",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }

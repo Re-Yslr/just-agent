@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just Agent × OpenCode · JA-33 对比（精简版）</title>
+<style>
+  :root {
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d212a; --border:#2a2f3a;
+    --text:#e8ebf0; --text2:#b8c0cc; --muted:#8791a1; --accent:#7dd3fc;
+    --good:#86efac; --warn:#fcd34d; --bad:#fca5a5;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font:15px/1.7 "Segoe UI","Microsoft YaHei",system-ui,sans-serif; }
+  main { max-width:1040px; margin:0 auto; padding:36px 20px 64px; }
+  header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:24px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:19px; margin:32px 0 12px; padding-left:10px; border-left:3px solid var(--accent); }
+  h3 { font-size:16px; margin:20px 0 8px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:18px 0; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .card .k { color:var(--muted); font-size:12px; }
+  .card .v { font-size:22px; font-weight:600; margin:4px 0; color:var(--accent); }
+  .card .d { color:var(--text2); font-size:12.5px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:13.5px; }
+  th, td { border-bottom:1px solid var(--border); padding:9px 10px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; background:var(--panel); }
+  tr:hover td { background:var(--panel2); }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  code { background:var(--panel2); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:12.5px; }
+  ul { padding-left:20px; } li { margin:5px 0; }
+  .good { color:var(--good); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+  .note { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px 16px; color:var(--text2); font-size:13px; }
+  .pill { display:inline-block; border:1px solid var(--border); border-radius:999px; padding:1px 9px; font-size:12px; color:var(--text2); }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+  @media (max-width:700px) { table { font-size:12.5px; } th, td { padding:7px 6px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Just Agent × OpenCode：架构与上下文开销对比</h1>
+  <div class="sub">JA-33 更新版 · 原生 Rust 内核 + 工具归一 + 目录页对齐 dsh-skill-mcp-panel · 精简报告</div>
+</header>
+
+<p><strong>结论：</strong>Just Agent 已从“Rust 外壳 + pi/Node 子进程”切换为<strong>进程内 Rust 内核</strong>，在固定上下文开销上约比 OpenCode 1.19.6 轻 <strong>2.1 倍</strong>，并保留了工作流 DAG、桌面客户端与时间线优势。当前最明显的差距是 <strong>LSP/编辑后诊断</strong> 与<strong>可编程插件生态</strong>；同时需要诚实指出：这些是结构与字符数测量，不是真实模型 A/B 胜负。</p>
+
+<div class="cards">
+  <div class="card"><div class="k">固定上下文税 / 回合</div><div class="v">3,650 tok</div><div class="d">OpenCode 7,711 tok · 约为其 <strong>47%</strong>（轻 2.1 倍）</div></div>
+  <div class="card"><div class="k">默认系统提示词</div><div class="v">1,878 字符</div><div class="d">≈552 tok · OpenCode 9,559 字符 ≈2,390 tok</div></div>
+  <div class="card"><div class="k">工具定义 JSON</div><div class="v">12,394 字符</div><div class="d">18 个工具 · ≈3,098 tok · OpenCode 约 58%</div></div>
+  <div class="card"><div class="k">9 个等价工具</div><div class="v">6,023 字符</div><div class="d">OpenCode 去 webfetch 后 20,017 字符 · <strong>30%</strong></div></div>
+</div>
+
+<h2>一、实测数据</h2>
+<p class="sub">新 Just 直接由当前 <code>just-kernel</code> 的工具定义与默认提示词组装逻辑测得；OpenCode 数字取自本报告上一版（1.19.6 实测基线），本轮未重新抓包。token 为启发式估算（ASCII/4 + 中文×0.65 + 其他/0.4），不是精确 tokenizer。</p>
+<table>
+  <thead><tr><th>指标</th><th class="num">旧 Just（pi 套壳）</th><th class="num">新 Just（原生内核）</th><th class="num">OpenCode 1.19.6</th></tr></thead>
+  <tbody>
+    <tr><td>工具数量</td><td class="num">14</td><td class="num">18（9 等价 + 9 专属）</td><td class="num">10（默认）</td></tr>
+    <tr><td>系统提示词</td><td class="num">4,529 字符 ≈ 1,310 tok</td><td class="num">1,878 字符 ≈ 552 tok</td><td class="num">9,559 字符 ≈ 2,390 tok</td></tr>
+    <tr><td>工具定义 JSON</td><td class="num">4,715 字符 ≈ 1,308 tok</td><td class="num">12,394 字符 ≈ 3,098 tok</td><td class="num">21,279 字符 ≈ 5,321 tok</td></tr>
+    <tr><td>每回合固定上下文税</td><td class="num">2,618 tok</td><td class="num">3,650 tok</td><td class="num">7,711 tok</td></tr>
+  </tbody>
+</table>
+<p class="note">旧 Just 的低固定税部分来自“假便宜”：5 个时间线工具 schema 为空对象、runtime 工具描述是重复占位模板。新 Just 工具数增加到 18、每个工具都有真实 schema，固定税比旧版 +39%，但相对 OpenCode 仍低约 53%。</p>
+
+<h2>二、工具逐项对比（字符数 = 描述 + 参数）</h2>
+<h3>OpenCode 等价工具（9 个，按要求无 webfetch）</h3>
+<table>
+  <thead><tr><th>工具</th><th class="num">新 Just</th><th class="num">OpenCode</th><th class="num">占比</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td><code>read</code></td><td class="num">597</td><td class="num">1,703</td><td class="num">35%</td><td>行窗口/图片/截断，描述更短</td></tr>
+    <tr><td><code>write</code></td><td class="num">470</td><td class="num">995</td><td class="num">47%</td><td>原子写、保留换行</td></tr>
+    <tr><td><code>edit</code></td><td class="num">899</td><td class="num">1,927</td><td class="num">47%</td><td>多段唯一匹配、CRLF/BOM 保留</td></tr>
+    <tr><td><code>bash</code></td><td class="num">869</td><td class="num">6,032</td><td class="num">14%</td><td>Windows 强制 pwsh7；描述远精于 OC</td></tr>
+    <tr><td><code>glob</code></td><td class="num">557</td><td class="num">1,083</td><td class="num">51%</td><td>忽略目录、结果上限</td></tr>
+    <tr><td><code>grep</code></td><td class="num">610</td><td class="num">1,152</td><td class="num">53%</td><td>正则、include 过滤</td></tr>
+    <tr><td><code>skill</code></td><td class="num">400</td><td class="num">645</td><td class="num">62%</td><td>按名加载技能全文</td></tr>
+    <tr><td><code>task</code></td><td class="num">818</td><td class="num">3,825</td><td class="num">21%</td><td>取代旧 subagent，异步派生</td></tr>
+    <tr><td><code>todowrite</code></td><td class="num">803</td><td class="num">2,655</td><td class="num">30%</td><td>适配任务时间线，非独立存储</td></tr>
+    <tr><th>小计</th><th class="num">6,023</th><th class="num">20,017</th><th class="num">30%</th><td>显著更精简</td></tr>
+  </tbody>
+</table>
+<h3>Just 专属工具（9 个）</h3>
+<p>子代理管理 4 个：<code>list_agents</code> 252、<code>send_message</code> 413、<code>wait_agent</code> 506、<code>interrupt_agent</code> 329；任务时间线 5 个：<code>timeline_tree</code> 739、<code>timeline_tasks</code> 1,554、<code>timeline_pull</code> 530、<code>timeline_read</code> 725、<code>timeline_reply</code> 392。合计 5,440 字符，全部有真实 JSON Schema、枚举与独立描述。</p>
+
+<h2>三、架构与能力对比</h2>
+<table>
+  <thead><tr><th>维度</th><th>新 Just Agent</th><th>OpenCode 1.19.6</th></tr></thead>
+  <tbody>
+    <tr><td>执行内核</td><td class="good">进程内 Rust <code>just-kernel</code>：Provider SSE、Loop、工具、压缩、transcript、MCP 会话全在进程内</td><td>TypeScript / Bun 进程内</td></tr>
+    <tr><td>运行时依赖</td><td class="good">生产路径不需要 Node / pi 子进程</td><td>需要 Bun 运行时</td></tr>
+    <tr><td>Provider</td><td>OpenAI Chat Completions / OpenAI Responses / Anthropic Messages，WinHTTP 流式读取</td><td>多 provider 适配</td></tr>
+    <tr><td>工具面</td><td>18 个：9 等价 + 4 子代理管理 + 5 时间线；无 webfetch（按要求移除）</td><td>默认 10 个（含 webfetch）；另有 patch / websearch / question / LSP 等条件工具</td></tr>
+    <tr><td>工具描述</td><td>精简、高信号；但 bash/task/todowrite 明显比 OpenCode 短</td><td class="warn">非常详尽，含边界、示例与安全规则</td></tr>
+    <tr><td>并行工具调用</td><td class="good">连续只读工具并发执行（scoped threads）；写类工具串行</td><td>支持并鼓励只读工具并行</td></tr>
+    <tr><td>编辑后诊断</td><td class="bad">暂无 LSP / 诊断反馈</td><td class="good">LSP 集成，编辑后附带诊断</td></tr>
+    <tr><td>MCP</td><td>原生 stdio + streamable HTTP 会话；全局/工作区两层工具权限</td><td>MCP 配置 + 动态工具</td></tr>
+    <tr><td>Hooks / 扩展</td><td>声明式 Hooks 进程内直连（PreToolUse/PostToolUse 等）；pi TS 扩展不再执行</td><td class="good">JS/TS 插件完全编程式改写</td></tr>
+    <tr><td>子代理</td><td class="good"><code>task</code> + 4 个管理工具 + 持久化子会话</td><td><code>task</code> 单工具 + 多种 subagent 类型</td></tr>
+    <tr><td>任务规划</td><td class="good"><code>todowrite</code> + 5 个时间线工具（树/优先级/讨论/报告）</td><td>扁平 <code>todowrite</code></td></tr>
+    <tr><td>工作流</td><td class="good">原生 DAG 地图 + 隐藏上下文注入 + <code>flow_dispatch_*</code> 分发</td><td>无等价 DAG 工作台</td></tr>
+    <tr><td>压缩</td><td>原生手动 / 自动压缩，模型生成摘要</td><td>有 compaction</td></tr>
+    <tr><td>桌面与本地</td><td class="good">GPUI 原生 Windows、SQLite、Goal / Rewind / 文件检查点</td><td>终端优先</td></tr>
+  </tbody>
+</table>
+
+<h2>四、本轮优化（JA-33 收尾）</h2>
+<ul>
+  <li><strong>压缩 <code>&lt;tools&gt;</code> 摘要块：</strong>此前按中文句号切首句，英文描述被完整重复进系统提示（5,039 字符，占系统提示 93.7%）。改为兼容中英文句号首句 + 140 字符上限后，摘要块降到 1,542 字符，系统提示 5,375 → 1,878 字符（−65%）。</li>
+  <li><strong>只读工具并行执行：</strong>内核将连续的 <code>ToolMode::ReadOnly</code> 调用（read / glob / grep / skill / list_agents / timeline_pull / timeline_read）放入 <code>std::thread::scope</code> 并发执行；事件与结果仍按原始调用顺序回填。写类工具（write / edit / bash / task / todowrite / MCP）保持串行。新增 <code>native_loop_runs_consecutive_read_only_tools_in_parallel_and_keeps_order</code> 测试通过。</li>
+  <li><strong>工作流桥原生接线：</strong>回合前拉取 <code>/flow/turn-context</code> 注入隐藏 Loader 上下文，并注册/转发 <code>flow_dispatch_*</code> 分发工具，不再依赖 pi 扩展。</li>
+</ul>
+
+<h2>五、仍存差距与下一步</h2>
+<ul>
+  <li class="bad"><strong>LSP / 编辑后诊断缺失：</strong>OpenCode 能在 edit/write 后反馈类型与 lint 问题，Just 目前只有“已应用 N 处编辑”。这是最有价值的下一项能力。</li>
+  <li class="warn"><strong>工具描述精简的双刃剑：</strong>bash 360 字符 vs OpenCode 5,392；task 352 vs 3,019；todowrite 348 vs 2,012。省 token，但边界与示例更少；需要用真实模型 A/B（工具调用正确率、首轮成功率、总 token、轮数）验证，而不是只看长度。</li>
+  <li><strong>无 webfetch：</strong>按用户要求主动移除，属于有意差异。</li>
+  <li><strong>无可编程 TS 插件：</strong>仅保留声明式 Hooks，扩展能力弱于 OpenCode。</li>
+  <li><strong>历史遗留：</strong><code>just-pi</code> crate 与 <code>extensions/</code> 仍保留作为 legacy 回归测试后端，生产运行路径不加载；<code>context_usage</code> 的 system/tools 占比仍为估算。</li>
+  <li><strong>建议顺序：</strong>① 接入 LSP 诊断；② 真实模型同任务 A/B；③ 视结果补强 bash/task 描述；④ 最终物理移除 legacy pi 代码与 fixture。</li>
+</ul>
+
+<footer>
+  测量口径：当前 <code>just-kernel</code> 默认主会话 18 个工具（无 AGENTS.md、无技能、无 MCP、内置预设），默认提示词由 <code>compose_system_prompt</code> 同逻辑重组；OpenCode 数字沿用 1.19.6 基线。验证状态：<code>cargo fmt</code> / <code>clippy -D warnings</code> / <code>cargo test --workspace</code> / release 构建 / <code>--self-check</code>（settings_sections=11）全部通过。本报告为结构测量，不构成真实模型能力排名。
+</footer>
+</main>
+</body>
+</html>

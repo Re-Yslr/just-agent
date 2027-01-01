@@ -1,0 +1,20 @@
+[package]
+name = "just-workbench-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Just Agent workbench GPUI views: task board, timeline, and sidechat panel"
+
+[dependencies]
+gpui.workspace = true
+just-contracts = { path = "../just-contracts" }
+just-ui = { path = "../just-ui" }
+just-workbench = { path = "../just-workbench" }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

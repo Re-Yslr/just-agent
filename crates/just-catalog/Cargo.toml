@@ -1,0 +1,26 @@
+[package]
+name = "just-catalog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Just Agent Skill/MCP catalogue, groups, scoped resolution and session overlays (JA-06)"
+
+[dependencies]
+just-contracts = { path = "../just-contracts" }
+just-store = { path = "../just-store" }
+serde.workspace = true
+serde_json.workspace = true
+flate2 = "1"
+crc32fast = "1"
+sha2 = "0.11"
+
+[target.'cfg(windows)'.dependencies]
+just-platform-win = { path = "../just-platform-win" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

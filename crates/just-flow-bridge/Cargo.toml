@@ -1,0 +1,26 @@
+[package]
+name = "just-flow-bridge"
+version.workspace = true
+edition = "2021"
+license.workspace = true
+publish = false
+description = "Just Agent workflow bridge: real pi sessions, hidden context, dispatch IPC, judge and recovery (JA-18)"
+
+[dependencies]
+just-catalog = { path = "../just-catalog" }
+just-contracts = { path = "../just-contracts" }
+just-flow-core = { path = "../just-flow-core" }
+just-flow-engine = { path = "../just-flow-engine" }
+just-pi = { path = "../just-pi" }
+just-session = { path = "../just-session" }
+just-settings = { path = "../just-settings" }
+just-store = { path = "../just-store" }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.11"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

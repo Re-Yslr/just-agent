@@ -1,0 +1,18 @@
+{
+  "id": "protocol-v2",
+  "name": "Protocol 2 插件",
+  "version": "0.1.0",
+  "protocol": 2,
+  "run": [
+    "node",
+    "plugin.mjs"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "protocol-v2.cmd",
+        "title": "协议 2 命令"
+      }
+    ]
+  }
+}

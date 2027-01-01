@@ -1,0 +1,144 @@
+{
+  "id": "workflow-fixture",
+  "name": "工作流节点夹具",
+  "version": "1.0.0",
+  "protocol": 1,
+  "run": [
+    "node",
+    "plugin.mjs"
+  ],
+  "contributes": {
+    "workflowNodes": [
+      {
+        "id": "workflow-fixture.echo",
+        "name": "工作流回显",
+        "description": "回显输入、参数、幂等键与请求元数据，供集成测试",
+        "inputs": [
+          {
+            "name": "text",
+            "dataType": "text",
+            "multi": false,
+            "description": "待回显文本"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "text",
+            "dataType": "text",
+            "multi": true,
+            "description": "带标签的文本"
+          },
+          {
+            "name": "meta",
+            "dataType": "json",
+            "multi": true,
+            "description": "请求元数据"
+          }
+        ],
+        "paramsSchema": {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "type": "string",
+              "default": "默认",
+              "maxLength": 32
+            },
+            "delayMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "workflow-fixture.fault",
+        "name": "工作流故障模拟",
+        "description": "按 mode 产生坏输出、崩溃、超时、协议错或路径越界，用于隔离测试",
+        "inputs": [
+          {
+            "name": "input",
+            "dataType": "flow",
+            "multi": true,
+            "description": "原样输入"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "output",
+            "dataType": "text",
+            "multi": false,
+            "description": "正常文本输出"
+          }
+        ],
+        "paramsSchema": {
+          "type": "object",
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "ok",
+                "bad-output",
+                "bad-type",
+                "bad-json",
+                "crash",
+                "timeout",
+                "error",
+                "path-escape",
+                "stderr",
+                "oversized",
+                "bad-json-hang"
+              ]
+            },
+            "size": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20000,
+              "default": 64
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "workflow-fixture.custom-entry",
+        "name": "自定义入口节点",
+        "description": "通过 entry.method 指定的 fixture.customEntry 方法回显输入",
+        "inputs": [
+          {
+            "name": "input",
+            "dataType": "text",
+            "multi": true,
+            "description": "输入文本"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "output",
+            "dataType": "text",
+            "multi": true,
+            "description": "追加后缀后的文本"
+          }
+        ],
+        "paramsSchema": {
+          "type": "object",
+          "properties": {
+            "suffix": {
+              "type": "string",
+              "default": "!",
+              "maxLength": 8
+            }
+          },
+          "additionalProperties": false
+        },
+        "entry": {
+          "method": "fixture.customEntry"
+        }
+      }
+    ]
+  }
+}

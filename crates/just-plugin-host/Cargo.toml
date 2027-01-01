@@ -1,0 +1,15 @@
+[package]
+name = "just-plugin-host"
+version = "0.1.0"
+edition = "2021"
+description = "Just Agent 进程外插件宿主、贡献协议与工作流节点（JA-08 / JA-17）"
+publish = false
+
+[dependencies]
+just-flow-core = { path = "../just-flow-core" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[lib]
+name = "just_plugin_host"
+path = "src/lib.rs"

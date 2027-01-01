@@ -1,0 +1,23 @@
+[package]
+name = "just-session"
+version.workspace = true
+edition = "2021"
+license.workspace = true
+publish = false
+description = "Just Agent session orchestration over pi RPC, store and settings (JA-10)"
+
+[dependencies]
+just-contracts = { path = "../just-contracts" }
+just-kernel = { path = "../just-kernel" }
+just-pi = { path = "../just-pi" }
+just-platform-win = { path = "../just-platform-win" }
+just-settings = { path = "../just-settings" }
+just-store = { path = "../just-store" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

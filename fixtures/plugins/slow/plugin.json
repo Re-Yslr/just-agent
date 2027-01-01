@@ -1,0 +1,18 @@
+{
+  "id": "slow",
+  "name": "Slow 慢插件",
+  "version": "1.0.0",
+  "protocol": 1,
+  "run": [
+    "node",
+    "plugin.mjs"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "slow.slow",
+        "title": "慢请求"
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "workflow-invalid",
+  "name": "工作流坏贡献夹具",
+  "version": "1.0.0",
+  "protocol": 1,
+  "run": [
+    "node",
+    "plugin.mjs"
+  ],
+  "contributes": {
+    "workflowNodes": [
+      {
+        "id": "workflow-invalid.ok",
+        "name": "唯一合法节点",
+        "description": "与坏节点同插件，仍应被发现并注册",
+        "inputs": [
+          {
+            "name": "input",
+            "dataType": "text",
+            "multi": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "output",
+            "dataType": "text",
+            "multi": true
+          }
+        ],
+        "paramsSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "bad-prefix.node",
+        "name": "错误前缀",
+        "inputs": [],
+        "outputs": []
+      },
+      {
+        "id": "workflow-invalid.ok",
+        "name": "重复类型 id",
+        "inputs": [],
+        "outputs": []
+      },
+      {
+        "id": "workflow-invalid.duplicate-port",
+        "name": "重复端口",
+        "inputs": [
+          {
+            "name": "text",
+            "dataType": "text"
+          },
+          {
+            "name": "text",
+            "dataType": "text"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "id": "workflow-invalid.reserved-port",
+        "name": "保留端口",
+        "inputs": [
+          {
+            "name": "context",
+            "dataType": "text"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "id": "workflow-invalid.bad-schema",
+        "name": "坏参数 Schema",
+        "inputs": [],
+        "outputs": [],
+        "paramsSchema": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": "bad"
+            }
+          }
+        }
+      },
+      {
+        "id": "workflow-invalid.context-type",
+        "name": "禁用数据类型",
+        "inputs": [
+          {
+            "name": "data",
+            "dataType": "context"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "id": "workflow-invalid.bad-shape",
+        "name": "坏形状",
+        "inputs": "not-an-array",
+        "outputs": []
+      },
+      {
+        "id": "workflow-invalid.bad-entry",
+        "name": "坏入口",
+        "inputs": [],
+        "outputs": [],
+        "entry": {
+          "method": ""
+        }
+      }
+    ]
+  }
+}

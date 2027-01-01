@@ -1,0 +1,18 @@
+{
+  "id": "bad-id-prefix",
+  "name": "前缀错误插件",
+  "version": "0.1.0",
+  "protocol": 1,
+  "run": [
+    "node",
+    "plugin.mjs"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "someone-else.cmd",
+        "title": "错前缀"
+      }
+    ]
+  }
+}

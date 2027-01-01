@@ -1,0 +1,70 @@
+{
+  "conversation_id": "conv-fixture",
+  "tasks": [
+    {
+      "id": "task-root",
+      "conversation_id": "conv-fixture",
+      "parent_id": null,
+      "title": "交付工作台基础闭环",
+      "status": "in_progress",
+      "done": 1,
+      "total": 4,
+      "note": "聚合任务",
+      "details": "任务树、时间线与侧边对话的总体计划示例",
+      "created_at": 1733300000000,
+      "updated_at": 1733300000100
+    },
+    {
+      "id": "task-timeline",
+      "conversation_id": "conv-fixture",
+      "parent_id": "task-root",
+      "title": "实现时间线投影",
+      "status": "in_progress",
+      "done": 2,
+      "total": 3,
+      "note": "正在补错误与文件筛选",
+      "details": "",
+      "created_at": 1733300000010,
+      "updated_at": 1733300000110
+    },
+    {
+      "id": "task-extension",
+      "conversation_id": "conv-fixture",
+      "parent_id": "task-root",
+      "title": "接入任务工具扩展",
+      "status": "pending",
+      "done": 1,
+      "total": 2,
+      "note": "",
+      "details": "",
+      "created_at": 1733300000020,
+      "updated_at": 1733300000120
+    },
+    {
+      "id": "task-ui",
+      "conversation_id": "conv-fixture",
+      "parent_id": "task-root",
+      "title": "接入右侧三个视图",
+      "status": "blocked",
+      "done": 0,
+      "total": 0,
+      "note": "等待 UI 宿主接线",
+      "details": "",
+      "created_at": 1733300000030,
+      "updated_at": 1733300000130
+    },
+    {
+      "id": "task-extension-test",
+      "conversation_id": "conv-fixture",
+      "parent_id": "task-extension",
+      "title": "写扩展假桥自测",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "note": "",
+      "details": "",
+      "created_at": 1733300000040,
+      "updated_at": 1733300000140
+    }
+  ]
+}

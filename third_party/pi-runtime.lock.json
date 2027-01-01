@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "runtimeRoot": ".runtime/pi",
+  "node": {
+    "version": "24.13.0",
+    "executable": "node/node.exe",
+    "sha256": "d14ba95cdce1ef7dc9ad3ac74949ca5db38b27378ee30f30a23cf26f9e875a11",
+    "sizeBytes": 89953280
+  },
+  "pi": {
+    "name": "@earendil-works/pi-coding-agent",
+    "version": "1.12.0",
+    "entry": "node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+    "packageJsonSha256": "a6fd11b09c565d411230d339989661b3e7a86c9bd7f1cdf1399ebff3d1c4325d",
+    "treeSha256": "3b62fe944c6f1797312f914805786bd54cb97c61261ef8ad889dabe3ab7ecbf7",
+    "fileCount": 16319,
+    "totalBytes": 125191362
+  },
+  "runtimeTree": {
+    "sha256": "5704848c3d4f5f380b860511f4e57b1faedfc57bcaac5d029f88f66eb1d9c205",
+    "fileCount": 16320,
+    "totalBytes": 215144642
+  }
+}
